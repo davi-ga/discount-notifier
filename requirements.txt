@@ -1,0 +1,5 @@
+requests
+python-dotenv
+fastapi
+celery[redis]
+python-socketio[asyncio-client]
