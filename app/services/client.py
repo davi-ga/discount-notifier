@@ -50,9 +50,6 @@ class EvolutionWebSocketService:
         if data.get("status") != "DELIVERY_ACK":
             return
 
-        print("[DELIVERY_ACK]:")
-        print(json.dumps(data, indent=2, ensure_ascii=False, default=_json_default))
-
         message = self.processor.get_filtered_message(self.promotion_group, data)
         if message:
             self.evolution_api.send_message_to_group(message)
