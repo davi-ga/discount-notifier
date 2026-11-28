@@ -22,7 +22,7 @@ class EvolutionAPIService:
 
     def send_message_to_group(self, message):
 
-        url = f"{self.url}message/sendText/{self.instance_name}"
+        url = f"{self.url.rstrip('/')}/message/sendText/{self.instance_name}"
         payload = self._build_payload(message=message)
 
         requests.post(url, json=payload, headers=self.headers)
